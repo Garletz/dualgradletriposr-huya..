@@ -1,0 +1,16 @@
+[Unit]
+Description=Dual-Model 3D Generation Server (TripoSR + Hunyuan3D)
+After=network.target
+
+[Service]
+Type=simple
+User=Administrateur
+WorkingDirectory=/home/Administrateur/Hunyuan3D-2.1
+ExecStart=/bin/bash /home/Administrateur/Hunyuan3D-2.1/systemd_start.sh
+Restart=always
+RestartSec=10
+StandardOutput=append:/home/Administrateur/Hunyuan3D-2.1/server.log
+StandardError=append:/home/Administrateur/Hunyuan3D-2.1/server.log
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,32 @@
+# Dependencies & Build
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# Model weights & cache
+save_dir/
+*.ckpt
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# Logs
+*.log
+nohup.out
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Gradio cache
+gradio_cache/
+flagged/
