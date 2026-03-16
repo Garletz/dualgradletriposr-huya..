@@ -1,6 +1,6 @@
 # Shape3D VM — Integration Guide for DataVerse
 
-> **Purpose**: This document explains how the DataVerse application should consume the Shape3D API hosted on `shape3d.opendatahive.com` to generate 3D objects from 2D images and render them inside the spherical universe.
+> **Purpose**: This document explains how the DataVerse application should consume the Shape3D API hosted on `your-shape3d-vm-endpoint.com` to generate 3D objects from 2D images and render them inside the spherical universe.
 
 ---
 
@@ -19,7 +19,7 @@
                          │  HTTPS (Cloudflare)
                          ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│  Shape3D VM  (GCP — shape3d.opendatahive.com)                   │
+│  Shape3D VM  (GCP — your-shape3d-vm-endpoint.com)                   │
 │                                                                 │
 │  TripoSR   → Fast (~3-8s), white mesh, MIT license              │
 │  Hunyuan3D → Slower (~30-90s), high-quality shape, no texture   │
@@ -155,7 +155,7 @@ Imagen 3.0 (or user upload)
 
 ```typescript
 // shape3dService.ts
-const SHAPE3D_API = process.env.NEXT_PUBLIC_SHAPE3D_URL; // "https://shape3d.opendatahive.com"
+const SHAPE3D_API = process.env.NEXT_PUBLIC_SHAPE3D_URL; // "https://your-shape3d-vm-endpoint.com"
 const SHAPE3D_KEY = process.env.SHAPE3D_API_KEY;          // Server-side only!
 
 interface Shape3DResult {
@@ -422,7 +422,7 @@ async function add3DObject(glbBase64: string, result: Shape3DResult, position: T
 ## Quick Reference Card
 
 ```
-API URL:     https://shape3d.opendatahive.com
+API URL:     https://your-shape3d-vm-endpoint.com
 Auth:        Bearer <token from .env>
 Fast model:  POST /generate_triposr  (~5s,  simple shapes)
 HQ model:    POST /generate_hunyuan  (~40s, complex shapes, textured=false)
